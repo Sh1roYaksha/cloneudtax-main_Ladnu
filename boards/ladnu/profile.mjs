@@ -26,7 +26,7 @@ const profile = {
     urbanPopulation: "",
     ruralPopulation: "",
     density: "",
-    wards: 0,
+    wards: 45,
     households: "",
     literacy: "",
   },
@@ -49,8 +49,8 @@ const profile = {
   ],
   // Where the GIS map opens, and the example shown in the coordinate search box.
   map: {
-    center: [27.6519, 74.3961], // TODO: set to the centre of the ward boundaries
-    coordinateExample: "27.6519, 74.3961",
+    center: [27.6431, 74.3939], // centre of the 45 ward boundaries
+    coordinateExample: "27.6529, 74.3815",
   },
   // Optional floor-wise outlines, e.g.
   // { key: "W_05_GF", label: "Ward 5 ground floor", file: "w05_gf.geojson.json", color: "#4ade80" }
