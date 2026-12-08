@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+npm-debug.log*
+.DS_Store
+
+# Filled from boards/<board>/data/ at build time (scripts/prepare-board.mjs)
+/public/data/
