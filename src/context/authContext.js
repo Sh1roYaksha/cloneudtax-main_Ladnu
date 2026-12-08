@@ -6,7 +6,7 @@ import {
   useEffect,
   useCallback,
 } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 // import { signOut, useSession, update } from "next-auth/react";
 
 const AuthContext = createContext();
@@ -41,11 +41,7 @@ export function AuthProvider({ children }) {
   const [colonyFilterValue, setColonyFilterValue] = useState("");
   const [colonyOptions, setColonyOptions] = useState([]);
   const [yearOptions, setYearOptions] = useState([]);
-  const [complexCentroids, setComplexCentroids] = useState([]);
-  const [centroids, setCentroids] = useState([]);
   const [propertyGeojson, setPropertyGeojson] = useState(null);
-  const [originalPropertyGeojson, setOriginalPropertyGeojson] = useState(null);
-  const pathname = usePathname();
 
   const fetchData = useCallback(async () => {
     let params = {
@@ -92,51 +88,13 @@ export function AuthProvider({ children }) {
     }
   }, [colonyFilterValue, yearFilterValue]);
 
-  const calculateCentroids = useCallback(async () => {
-    try {
-      const { apiGet } = await import("@/utils/axioInstance/http");
-      const response = await apiGet("/calculate-centroids/");
-      const data = response?.data;
-      setCentroids(
-        data?.centroids.filter((obj) => !obj.property_type.includes("Complex"))
-      );
-      setComplexCentroids(
-        data?.centroids.filter((obj) => obj.property_type.includes("Complex"))
-      );
-      const geometries = data.centroids.map(({ geometry }) => geometry);
-      const transformedArray = geometries.map((obj) => ({
-        geometry: {
-          ...obj,
-        },
-        properties: {},
-        type: "Feature",
-      }));
-
-      const featureObject = {
-        features: [...transformedArray],
-        type: "FeatureCollection",
-      };
-      setPropertyGeojson(featureObject);
-      setOriginalPropertyGeojson(featureObject);
-    } catch (err) {
-      console.log("Error in calculateCentroids :", err.message);
-    }
-  }, []);
-
   useEffect(() => {
     if (typeof window !== "undefined") {
       if (isAuthenticated && isAuthenticated === true) {
         fetchData();
-        calculateCentroids();
       }
     }
-  }, [calculateCentroids, fetchData, isAuthenticated]);
-
-  useEffect(() => {
-    if (pathname.includes("/gis-map-view")) {
-      setPropertyGeojson(originalPropertyGeojson);
-    }
-  }, [pathname, originalPropertyGeojson, setPropertyGeojson]);
+  }, [fetchData, isAuthenticated]);
 
   const logout = () => {
     // signOut("credentials");
@@ -183,14 +141,8 @@ export function AuthProvider({ children }) {
     tableData,
     setTableData,
     fetchData,
-    centroids,
-    setCentroids,
-    complexCentroids,
-    setComplexCentroids,
-    calculateCentroids,
     propertyGeojson,
     setPropertyGeojson,
-    originalPropertyGeojson,
   };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

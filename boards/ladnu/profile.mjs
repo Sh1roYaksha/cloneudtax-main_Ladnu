@@ -9,7 +9,10 @@ const profile = {
   portalName: "Property Tax Information Management System",
   tagline: "A simple, transparent way to manage municipal property tax.",
   logo: "", // TODO: add the logo to public/images/ and put its path here
-  apiBaseUrl: "", // TODO: Ladnu backend API URL
+  // The API built into this app (src/app/backend/). Set STAFF_ACCOUNTS,
+  // AUTH_SECRET and the CONTACT_/RESEND_ variables in Vercel to switch on
+  // staff sign-in and the enquiry form (see .env.example).
+  apiBaseUrl: "/backend",
   portalUrl: "", // TODO: public site URL
   contact: {
     office: "Ladnu Municipal Board",
